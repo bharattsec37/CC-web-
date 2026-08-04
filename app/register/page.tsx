@@ -199,7 +199,7 @@ function RegisterFormContent() {
           setPassId(data.data.id);
           toast.success("Registration successful! 🎉");
         } else {
-          toast.error(data.error || "Registration failed");
+          toast.error(data.details || data.error || "Registration failed");
           return;
         }
       } catch (err) {
