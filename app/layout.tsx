@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/effects/CustomCursor";
 import GradientOrbs from "@/components/effects/GradientOrbs";
 import ScrollProgress from "@/components/effects/ScrollProgress";
-import AIAssistant from "@/components/ai/AIAssistant";
 import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
@@ -69,12 +67,6 @@ export default function RootLayout({
 
         {/* Page Content */}
         <main className="relative z-10">{children}</main>
-
-        {/* Footer */}
-        <Footer />
-
-        {/* AI Assistant */}
-        <AIAssistant />
 
         {/* Toast Notifications */}
         <Toaster
