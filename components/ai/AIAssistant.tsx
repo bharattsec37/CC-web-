@@ -19,7 +19,7 @@ function getAIResponse(query: string): string {
       return faq.answer;
     }
   }
-  return "I'm here to help with TSEC Cultural Committee queries! You can ask me about **upcoming events**, **registration**, **venues**, **certificates**, or **how to contact us**. What would you like to know? 😊";
+  return "I'm here to help with TSEC Cultural Committee queries! You can ask me about **upcoming events**, **venues**, **Nebula**, or **how to contact us**. What would you like to know? 😊";
 }
 
 function TypingIndicator() {
@@ -83,9 +83,9 @@ function MessageBubble({ msg }: { msg: Message }) {
 
 const QUICK_QUESTIONS = [
   "When is Freshers?",
-  "How do I register?",
+  "Where are events held?",
   "Tell me about Nebula",
-  "Get certificate",
+  "How to contact?",
 ];
 
 export default function AIAssistant() {
@@ -95,7 +95,7 @@ export default function AIAssistant() {
       id: 0,
       role: "assistant",
       content:
-        "Hey! 👋 I'm your TSEC Cultural Committee assistant. Ask me anything about events, registration, venues, or certificates!",
+        "Hey! 👋 I'm your TSEC Cultural Committee assistant. Ask me anything about events, venues, or contacting us!",
     },
   ]);
   const [input, setInput] = useState("");

@@ -15,12 +15,10 @@ import {
 } from "lucide-react";
 
 const QUICK_LINKS = [
-  { href: "/events", label: "Events" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/committee", label: "Committee" },
-  { href: "/certificates", label: "Certificates" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/register", label: "Register" },
+  { href: "/", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#events", label: "Events" },
+  { href: "#gallery", label: "Gallery" },
 ];
 
 const SOCIAL_LINKS = [

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import PageLoader from "@/components/layout/PageLoader";
 import CustomCursor from "@/components/effects/CustomCursor";
 import GradientOrbs from "@/components/effects/GradientOrbs";
 import ScrollProgress from "@/components/effects/ScrollProgress";
@@ -55,9 +54,6 @@ export default function RootLayout({
           }}
           aria-hidden
         />
-
-        {/* Page Loader */}
-        <PageLoader />
 
         {/* Custom Cursor (desktop only) */}
         <CustomCursor />

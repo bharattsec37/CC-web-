@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Users, ArrowRight, Clock } from "lucide-react";
+import { Calendar, MapPin, Users, Clock } from "lucide-react";
 import { EVENTS } from "@/lib/data";
 import { formatDate, getCountdown } from "@/lib/utils";
 import SectionHeader from "@/components/shared/SectionHeader";
@@ -159,11 +158,6 @@ function EventCard({ event, index }: { event: (typeof EVENTS)[0]; index: number 
 
           <div className="flex items-center justify-between mt-6">
             <CountdownBadge date={event.date} />
-            <Link href={`/events`} data-cursor-hover>
-              <button className="text-xs font-semibold text-text-secondary hover:text-white transition-colors">
-                View Details &rarr;
-              </button>
-            </Link>
           </div>
         </div>
       </div>
@@ -175,7 +169,7 @@ export default function EventsPreview() {
   const featured = EVENTS.slice(0, 3);
 
   return (
-    <section className="section-py section-padding relative">
+    <section id="events" className="section-py section-padding relative">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16">
           <SectionHeader
@@ -184,18 +178,6 @@ export default function EventsPreview() {
             titleHighlight="Ignite."
             align="left"
           />
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <Link href="/events" data-cursor-hover>
-              <button className="btn-ghost flex items-center gap-2 text-sm flex-shrink-0">
-                View All Events
-                <ArrowRight size={14} />
-              </button>
-            </Link>
-          </motion.div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

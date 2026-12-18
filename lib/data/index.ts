@@ -81,113 +81,6 @@ export const EVENTS = [
   },
 ];
 
-export const COMMITTEE_MEMBERS = [
-  {
-    id: "cm001",
-    name: "Aryan Mehta",
-    role: "Chairperson",
-    department: "Computer Engineering",
-    year: "Third Year",
-    image: "/images/committee/aryan.jpg",
-    bio: "Leading the Cultural Committee with a vision to make TSEC the cultural hub of Mumbai.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "aryan.mehta@tsec.edu.in",
-    color: "#8b5cf6",
-  },
-  {
-    id: "cm002",
-    name: "Priya Sharma",
-    role: "Vice Chairperson",
-    department: "Electronics Engineering",
-    year: "Third Year",
-    image: "/images/committee/priya.jpg",
-    bio: "Managing operations and ensuring every event is a seamless experience for attendees.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "priya.sharma@tsec.edu.in",
-    color: "#3b82f6",
-  },
-  {
-    id: "cm003",
-    name: "Rohan Verma",
-    role: "Events Head",
-    department: "Information Technology",
-    year: "Third Year",
-    image: "/images/committee/rohan.jpg",
-    bio: "Mastermind behind TSEC's event portfolio. Has organized 15+ successful events this year.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "rohan.verma@tsec.edu.in",
-    color: "#06b6d4",
-  },
-  {
-    id: "cm004",
-    name: "Sneha Nair",
-    role: "Design Head",
-    department: "Computer Engineering",
-    year: "Second Year",
-    image: "/images/committee/sneha.jpg",
-    bio: "Creates all the visual magic — from posters to stage decor — with an eye for detail.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "sneha.nair@tsec.edu.in",
-    color: "#ec4899",
-  },
-  {
-    id: "cm005",
-    name: "Karan Desai",
-    role: "Technical Head",
-    department: "Computer Engineering",
-    year: "Third Year",
-    image: "/images/committee/karan.jpg",
-    bio: "Built this website and manages all digital infrastructure for the committee.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "karan.desai@tsec.edu.in",
-    color: "#f59e0b",
-  },
-  {
-    id: "cm006",
-    name: "Ananya Iyer",
-    role: "PR & Marketing Head",
-    department: "Electronics Engineering",
-    year: "Second Year",
-    image: "/images/committee/ananya.jpg",
-    bio: "Manages social media, outreach, and sponsorships. Grew our Instagram to 5K followers.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "ananya.iyer@tsec.edu.in",
-    color: "#10b981",
-  },
-  {
-    id: "cm007",
-    name: "Dev Patel",
-    role: "Finance Head",
-    department: "Information Technology",
-    year: "Third Year",
-    image: "/images/committee/dev.jpg",
-    bio: "Keeps our finances in order and secures sponsorships worth ₹5L+ annually.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "dev.patel@tsec.edu.in",
-    color: "#8b5cf6",
-  },
-  {
-    id: "cm008",
-    name: "Mia Fernandes",
-    role: "Content Head",
-    department: "Computer Engineering",
-    year: "Second Year",
-    image: "/images/committee/mia.jpg",
-    bio: "Crafts all written content, scripts, and social media captions with flair.",
-    instagram: "https://instagram.com",
-    linkedin: "https://linkedin.com",
-    email: "mia.fernandes@tsec.edu.in",
-    color: "#3b82f6",
-  },
-];
-
 export const GALLERY_ITEMS = [
   { id: "g001", title: "Freshers Night 2024", category: "Events", type: "image", color: "#8b5cf6", height: 280, image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" },
   { id: "g002", title: "Euphoria DJ Night", category: "Music", type: "image", color: "#3b82f6", height: 200, image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=80" },
@@ -203,56 +96,6 @@ export const GALLERY_ITEMS = [
   { id: "g012", title: "Art Exhibition", category: "Photography", type: "image", color: "#10b981", height: 300, image: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80" },
 ];
 
-export const CERTIFICATES = [
-  {
-    id: "CERT-001-2024",
-    studentName: "Aditya Kulkarni",
-    branch: "Computer Engineering",
-    year: "Third Year",
-    event: "Nebula 2024 — Hackathon",
-    position: "First Place",
-    date: "2024-12-15",
-    issuedBy: "TSEC Cultural Committee",
-  },
-  {
-    id: "CERT-002-2024",
-    studentName: "Pooja Sawant",
-    branch: "Electronics Engineering",
-    year: "Second Year",
-    event: "Tandav Dance Competition",
-    position: "Participant",
-    date: "2024-11-20",
-    issuedBy: "TSEC Cultural Committee",
-  },
-  {
-    id: "CERT-003-2024",
-    studentName: "Rahul Thakkar",
-    branch: "Information Technology",
-    year: "Third Year",
-    event: "Pixel Perfect Photography",
-    position: "Runner Up",
-    date: "2024-11-05",
-    issuedBy: "TSEC Cultural Committee",
-  },
-];
-
-export const DASHBOARD_STATS = {
-  totalStudents: 4821,
-  totalEvents: 28,
-  totalAttendees: 18640,
-  totalCertificates: 2340,
-  revenue: 892500,
-  activeEvents: 6,
-};
-
-export const ACTIVITY_FEED = [
-  { id: 1, type: "registration", message: "Arjun Shah registered for Nebula 2025", time: "2 min ago", icon: "user" },
-  { id: 2, type: "event", message: "Freshers' Fiesta venue confirmed", time: "15 min ago", icon: "calendar" },
-  { id: 3, type: "certificate", message: "50 certificates issued for Tandav", time: "1 hr ago", icon: "award" },
-  { id: 4, type: "registration", message: "Sneha Joshi registered for Music Night", time: "2 hr ago", icon: "user" },
-  { id: 5, type: "payment", message: "Payment received from 12 new registrations", time: "3 hr ago", icon: "credit-card" },
-];
-
 export const AI_FAQS = [
   {
     patterns: ["freshers", "fresher", "welcome"],
@@ -260,19 +103,11 @@ export const AI_FAQS = [
   },
   {
     patterns: ["venue", "location", "where", "place"],
-    answer: "Most events are held at **TSEC Campus, Bandra (W), Mumbai - 400050**. Specific venues vary by event — the Auditorium, Open Grounds, or Mini Hall. Check the Events page for exact details.",
-  },
-  {
-    patterns: ["register", "registration", "sign up", "how"],
-    answer: "To register for an event:\n1. Go to the **Events** page\n2. Click **Register** on your chosen event\n3. Fill the 3-step form\n4. You'll receive a **QR Pass** instantly!\n\nFor paid events, payment is via UPI/card at the last step.",
+    answer: "Most events are held at **TSEC Campus, Bandra (W), Mumbai - 400050**. Specific venues vary by event — the Auditorium, Open Grounds, or Mini Hall.",
   },
   {
     patterns: ["nebula", "fest", "festival"],
     answer: "**Nebula 2025** — TSEC's flagship techno-cultural fest — is on **December 12, 2025** for two days! It features 25+ events, celebrity guests, DJ night, hackathon, and more. Early bird passes at ₹299.",
-  },
-  {
-    patterns: ["certificate", "cert"],
-    answer: "You can download your participation certificate from the **Certificates** page. Just enter your **Certificate ID** (found in your event confirmation email). Certificates are usually issued within 7 days of the event.",
   },
   {
     patterns: ["contact", "email", "reach", "committee"],
@@ -283,33 +118,5 @@ export const AI_FAQS = [
     answer: "**Euphoria — Annual Music Night** is on **October 10, 2025** at 7:00 PM at the TSEC Open Grounds. It features live band performances, solo acts, and a DJ set. Passes at ₹199.",
   },
 ];
-
-export const SPONSORS = [
-  { name: "TechCorp India", tier: "Platinum" },
-  { name: "Creative Studios", tier: "Gold" },
-  { name: "StartupHub", tier: "Gold" },
-  { name: "DevTools Pro", tier: "Silver" },
-  { name: "Mumbai Times", tier: "Media Partner" },
-];
-
-export const CHART_DATA = {
-  monthlyRegistrations: [
-    { month: "Jun", registrations: 120 },
-    { month: "Jul", registrations: 280 },
-    { month: "Aug", registrations: 190 },
-    { month: "Sep", registrations: 420 },
-    { month: "Oct", registrations: 380 },
-    { month: "Nov", registrations: 510 },
-    { month: "Dec", registrations: 640 },
-  ],
-  eventsByCategory: [
-    { name: "Cultural", value: 8 },
-    { name: "Music", value: 5 },
-    { name: "Drama", value: 4 },
-    { name: "Dance", value: 6 },
-    { name: "Photography", value: 3 },
-    { name: "Fest", value: 2 },
-  ],
-};
 
 export const NEXT_EVENT = EVENTS.find((e) => e.status === "upcoming") || EVENTS[0];

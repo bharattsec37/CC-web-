@@ -1,9 +1,6 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { GALLERY_ITEMS } from "@/lib/data";
 import SectionHeader from "@/components/shared/SectionHeader";
 import { cn } from "@/lib/utils";
@@ -107,7 +104,7 @@ export default function GalleryPreview() {
   const preview = GALLERY_ITEMS.slice(0, 6);
 
   return (
-    <section className="section-py section-padding relative overflow-hidden">
+    <section id="gallery" className="section-py section-padding relative overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
           <SectionHeader
@@ -116,18 +113,6 @@ export default function GalleryPreview() {
             titleHighlight="Matter."
             align="left"
           />
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <Link href="/gallery" data-cursor-hover>
-              <button className="btn-ghost flex items-center gap-2 text-sm flex-shrink-0">
-                View Full Gallery
-                <ArrowRight size={14} />
-              </button>
-            </Link>
-          </motion.div>
         </div>
 
         <div className="masonry-grid">

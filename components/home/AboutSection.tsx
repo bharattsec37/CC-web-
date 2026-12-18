@@ -124,7 +124,7 @@ function TimelineItem({
 
 export default function AboutSection() {
   return (
-    <section className="section-py section-padding relative">
+    <section id="about" className="section-py section-padding relative">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           badge="Our Story"

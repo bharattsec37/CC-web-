@@ -384,7 +384,7 @@ export default function HeroSection() {
           transition={{ delay: 0.65, duration: 0.6 }}
           className="flex flex-col sm:flex-row items-center gap-4 mb-12"
         >
-          <Link href="/events" data-cursor-hover>
+          <Link href="#events" data-cursor-hover>
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
