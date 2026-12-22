@@ -287,27 +287,33 @@ function serveContent(urlPathname, res) {
   fs.createReadStream(file).pipe(res);
 }
 
-const server = http.createServer((req, res) => {
-  try {
-    const pathname = new URL(req.url || "/", "http://localhost").pathname;
-    if (pathname === "/api/list.php") {
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-      res.end(JSON.stringify(buildList()));
-    } else if (pathname.startsWith("/content/")) {
-      serveContent(pathname, res);
-    } else {
-      res.writeHead(404); res.end("Not found");
+// Exported so scripts/pack-export.mjs can write a static JSON snapshot into out/
+export { buildList };
+
+// Only start the local dev servers when this file is executed directly (`node scripts/dev-list.mjs`)
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const server = http.createServer((req, res) => {
+    try {
+      const pathname = new URL(req.url || "/", "http://localhost").pathname;
+      if (pathname === "/api/list.php" || pathname === "/api/list.json") {
+        res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(JSON.stringify(buildList()));
+      } else if (pathname.startsWith("/content/")) {
+        serveContent(pathname, res);
+      } else {
+        res.writeHead(404); res.end("Not found");
+      }
+    } catch {
+      res.writeHead(500); res.end("Error");
     }
-  } catch {
-    res.writeHead(500); res.end("Error");
-  }
-});
+  });
 
-server.listen(PORT, () => console.log(`[dev-list] content API on http://localhost:${PORT}/api/list.php`));
+  server.listen(PORT, () => console.log(`[dev-list] content API on http://localhost:${PORT}/api/list.php`));
 
-// Start the Next dev server next to it. Stop both together.
-const next = spawn("npx", ["next", "dev", ...process.argv.slice(2)], { stdio: "inherit", shell: true, cwd: PROJECT });
-const stop = () => { server.close(); next.kill(); };
-next.on("exit", (code) => { server.close(); process.exit(code ?? 0); });
-process.on("SIGINT", stop);
-process.on("SIGTERM", stop);
+  // Start the Next dev server next to it. Stop both together.
+  const next = spawn("npx", ["next", "dev", ...process.argv.slice(2)], { stdio: "inherit", shell: true, cwd: PROJECT });
+  const stop = () => { server.close(); next.kill(); };
+  next.on("exit", (code) => { server.close(); process.exit(code ?? 0); });
+  process.on("SIGINT", stop);
+  process.on("SIGTERM", stop);
+}

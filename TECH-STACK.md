@@ -2,7 +2,7 @@
 
 - Next.js (App Router), TypeScript, Tailwind CSS. Built as a **static export** (`output: "export"`, `trailingSlash: true`, images unoptimized).
 - Hosting: normal PHP server. No Node, no database.
-- `api/list.php` (PHP 7.4+, no libraries) scans `content/` and returns one JSON answer. The page fetches it once (`lib/content.ts`) and all sections share it.
+- `api/list.php` (PHP 7.4+, no libraries) scans `content/` and returns one JSON answer. The page fetches it once (`lib/content.ts`) and all sections share it. On static preview hosts without PHP (such as Vercel), `npm run build` also runs `scripts/pack-export.mjs` to copy `content/` and `api/list.php` into `out/` and write `out/api/list.json` as an automatic fallback.
 - `NEXT_PUBLIC_BASE_PATH` sets the sub-folder if the site is not at the server root (empty by default).
 
 ## Local development

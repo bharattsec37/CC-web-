@@ -84,14 +84,23 @@ export function assetUrl(path: string): string {
 // Keep the answer so the server is asked only once per page load.
 let pending: Promise<SiteContent> | null = null;
 
-// Fetch api/list.php. Never throws: a failure gives an empty site plus a warning.
+// Fetch JSON helper that checks Content-Type so raw unexecuted PHP text is rejected cleanly.
+async function fetchContentJson(url: string): Promise<Partial<SiteContent>> {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+  const text = await res.text();
+  if (text.trimStart().startsWith("<?php")) {
+    throw new Error("PHP is not executed on this host");
+  }
+  return JSON.parse(text) as Partial<SiteContent>;
+}
+
+// Fetch api/list.php first (college PHP server & local dev).
+// If the host does not run PHP (for example Vercel static preview), fall back to api/list.json.
 export function loadContent(): Promise<SiteContent> {
   if (!pending) {
-    pending = fetch(`${BASE_PATH}/api/list.php`, { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error(`list.php answered ${res.status}`);
-        return res.json() as Promise<Partial<SiteContent>>;
-      })
+    pending = fetchContentJson(`${BASE_PATH}/api/list.php`)
+      .catch(() => fetchContentJson(`${BASE_PATH}/api/list.json`))
       .then((data) => ({ ...EMPTY_CONTENT, ...data }))
       .catch(() => ({ ...EMPTY_CONTENT, warnings: ["Could not load api/list.php"] }));
   }
