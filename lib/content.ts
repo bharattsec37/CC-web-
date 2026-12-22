@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 
 // Same value as in next.config.ts (empty by default, trailing slashes stripped)
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+// Per-deploy cache buster on Vercel so browsers never serve stale cached photos across deploys
+const ASSET_VERSION = process.env.NEXT_PUBLIC_ASSET_VERSION || "";
 
 export type EventInfo = {
   name: string;
@@ -78,7 +80,7 @@ const EMPTY_CONTENT: SiteContent = {
 
 // Turn a path like "content/team-photo/a.jpg" into a full URL for the page.
 export function assetUrl(path: string): string {
-  return `${BASE_PATH}/${path}`;
+  return ASSET_VERSION ? `${BASE_PATH}/${path}?v=${ASSET_VERSION}` : `${BASE_PATH}/${path}`;
 }
 
 // Keep the answer so the server is asked only once per page load.

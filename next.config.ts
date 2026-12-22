@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   images: { unoptimized: true },
+  env: {
+    NEXT_PUBLIC_ASSET_VERSION: process.env.VERCEL
+      ? (process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now())).slice(0, 12)
+      : "",
+  },
   ...(isDev
     ? {
         async rewrites() {
