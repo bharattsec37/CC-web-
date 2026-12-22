@@ -63,6 +63,7 @@ function EventCard({
             width={640}
             height={400}
             loading="lazy"
+            fetchPriority="low"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
           />

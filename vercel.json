@@ -1,4 +1,15 @@
 {
   "framework": "nextjs",
-  "buildCommand": "node scripts/pack-export.mjs --vercel-prebuild && npm run build"
+  "buildCommand": "node scripts/pack-export.mjs --vercel-prebuild && npm run build",
+  "headers": [
+    {
+      "source": "/content/(.*)\\.(jpg|jpeg|png|webp|avif|svg|pdf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
 }

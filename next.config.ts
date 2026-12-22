@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   images: { unoptimized: true },
+  env: {
+    NEXT_PUBLIC_VERCEL_STATIC: process.env.VERCEL ? "1" : "",
+  },
   ...(isDev
     ? {
         async rewrites() {
