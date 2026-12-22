@@ -4,7 +4,10 @@ import Navbar from "@/components/layout/Navbar";
 import CustomCursor from "@/components/effects/CustomCursor";
 import GradientOrbs from "@/components/effects/GradientOrbs";
 import ScrollProgress from "@/components/effects/ScrollProgress";
-import { Toaster } from "react-hot-toast";
+import MotionSettings from "@/components/effects/MotionSettings";
+
+// Same value as in next.config.ts (empty by default)
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
   title: "TSEC Cultural Committee",
@@ -38,17 +41,18 @@ export default function RootLayout({
         />
       </head>
       <body style={{ background: "#050505" }}>
+        <MotionSettings>
         {/* Noise texture */}
         <div className="noise-overlay" aria-hidden />
 
-        {/* Floral Pattern Overlay */}
-        <div 
+        {/* Floral pattern (hidden on phones, see globals.css) */}
+        <div
           className="fixed inset-0 z-0 opacity-[0.08] pointer-events-none"
           style={{
-            backgroundImage: "url('/images/bg-pattern-full.jpg')",
+            backgroundImage: `url('${BASE_PATH}/images/bg-pattern-full.jpg')`,
             backgroundRepeat: "repeat",
             backgroundSize: "350px",
-            mixBlendMode: "lighten"
+            mixBlendMode: "lighten",
           }}
           aria-hidden
         />
@@ -66,21 +70,8 @@ export default function RootLayout({
         <Navbar />
 
         {/* Page Content */}
-        <main className="relative z-10">{children}</main>
-
-        {/* Toast Notifications */}
-        <Toaster
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              background: "#111111",
-              color: "#ffffff",
-              border: "1px solid rgba(255,255,255,0.08)",
-              borderRadius: "12px",
-              fontSize: "14px",
-            },
-          }}
-        />
+        <main className="relative z-10 w-full">{children}</main>
+        </MotionSettings>
       </body>
     </html>
   );

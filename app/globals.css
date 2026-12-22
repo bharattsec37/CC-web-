@@ -80,7 +80,13 @@
   --text-primary: #fdf6e3;
   --text-secondary: #d1d5db;
   --text-muted: #9ca3af;
-  --navbar-height: 72px;
+  --navbar-height: 3.5cm;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --navbar-height: 88px;
+  }
 }
 
 /* ============================================
@@ -110,8 +116,9 @@ body {
   cursor: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) {
   body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -152,16 +159,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .glass-card {
-  background: rgba(23, 4, 4, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(217, 119, 6, 0.15);
-  transition: all 0.3s ease;
+  background-color: #170404;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .glass-card {
+    background-color: rgba(23, 4, 4, 0.62);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@supports (-webkit-backdrop-filter: blur(12px)) {
+  .glass-card {
+    background-color: rgba(23, 4, 4, 0.62);
+    -webkit-backdrop-filter: blur(12px);
+  }
 }
 
 .glass-card:hover {
-  border-color: rgba(217, 119, 6, 0.4);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(217, 119, 6, 0.2);
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(217, 119, 6, 0.18);
 }
 
 /* ============================================
@@ -445,34 +464,6 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ============================================
-   CERTIFICATE CARD
-============================================ */
-.cert-card {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-/* ============================================
-   QR PASS
-============================================ */
-.qr-pass {
-  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-  border: 1px solid rgba(255,255,255,0.1);
-  position: relative;
-  overflow: hidden;
-}
-
-/* ============================================
-   RECHARTS OVERRIDE
-============================================ */
-.recharts-cartesian-grid-horizontal line,
-.recharts-cartesian-grid-vertical line {
-  stroke: rgba(255,255,255,0.05);
-}
-
-/* ============================================
    MOBILE RESPONSIVE
 ============================================ */
 @media (max-width: 768px) {
@@ -502,10 +493,39 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ============================================
-   ANIMATE MARQUEE
+   ANIMATE MARQUEE & HIGHLIGHTS STRIP
 ============================================ */
 .animate-marquee {
   animation: marquee 25s linear infinite;
+}
+
+.highlights-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+/* Pause only on devices with a real hover pointer (mouse/trackpad), not touch screens */
+@media (hover: hover) and (pointer: fine) {
+  .highlights-viewport:hover .highlights-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Respect prefers-reduced-motion: stop animation and allow normal horizontal scrolling */
+@media (prefers-reduced-motion: reduce) {
+  .highlights-viewport {
+    overflow-x: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .highlights-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .highlights-clone {
+    display: none;
+  }
 }
 
 /* ============================================
@@ -513,6 +533,136 @@ h1, h2, h3, h4, h5, h6 {
 ============================================ */
 .animate-float {
   animation: float 8s ease-in-out infinite;
+}
+
+/* ============================================
+   GLIMPSES CASCADE VIEWER
+============================================ */
+.glimpse-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.glimpse-slide-active {
+  will-change: transform, opacity;
+}
+
+.glimpse-slide-center {
+  width: min(74vw, 960px);
+  height: min(68vh, 660px);
+  z-index: 20;
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+.glimpse-slide-left {
+  width: min(74vw, 960px);
+  height: min(68vh, 660px);
+  z-index: 10;
+  opacity: 0.42;
+  filter: blur(4px);
+  transform: translate3d(-108%, -50%, 0) scale(0.85);
+}
+
+.glimpse-slide-right {
+  width: min(74vw, 960px);
+  height: min(68vh, 660px);
+  z-index: 10;
+  opacity: 0.42;
+  filter: blur(4px);
+  transform: translate3d(8%, -50%, 0) scale(0.85);
+}
+
+.glimpse-slide-far-left {
+  width: min(74vw, 960px);
+  height: min(68vh, 660px);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-165%, -50%, 0) scale(0.72);
+}
+
+.glimpse-slide-far-right {
+  width: min(74vw, 960px);
+  height: min(68vh, 660px);
+  z-index: 5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(65%, -50%, 0) scale(0.72);
+}
+
+/* Phone: centre photo fills ~74% of the screen, each side neighbour peeks 15-20% at the edge */
+@media (max-width: 767px) {
+  .glimpse-slide-center,
+  .glimpse-slide-left,
+  .glimpse-slide-right,
+  .glimpse-slide-far-left,
+  .glimpse-slide-far-right {
+    width: 74vw;
+    height: min(58vh, 440px);
+  }
+  .glimpse-slide-left {
+    transform: translate3d(-126%, -50%, 0) scale(0.85);
+  }
+  .glimpse-slide-right {
+    transform: translate3d(26%, -50%, 0) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glimpse-slide {
+    transition: none !important;
+  }
+}
+
+/* ============================================
+   COMMITTEE CENTRED FLEX GRID
+============================================ */
+.committee-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.committee-item {
+  width: calc((100% - 16px) / 2);
+}
+
+@media (min-width: 640px) {
+  .committee-item {
+    width: calc((100% - 2 * 16px) / 3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .committee-grid {
+    gap: 24px;
+  }
+  .committee-item {
+    width: calc((100% - 3 * 24px) / 4);
+  }
+}
+
+@media (min-width: 1280px) {
+  .committee-item {
+    width: calc((100% - 4 * 24px) / 5);
+  }
+}
+
+@media (min-width: 1536px) {
+  .committee-item {
+    width: calc((100% - 5 * 24px) / 6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card {
+    transition: none !important;
+    transform: none !important;
+  }
 }
 
 /* ============================================

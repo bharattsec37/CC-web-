@@ -10,6 +10,7 @@ export default function CustomCursor() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.innerWidth < 768) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     let dotX = 0, dotY = 0;
     let ringX = 0, ringY = 0;
