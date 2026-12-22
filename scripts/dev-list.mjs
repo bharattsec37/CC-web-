@@ -295,7 +295,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const server = http.createServer((req, res) => {
     try {
       const pathname = new URL(req.url || "/", "http://localhost").pathname;
-      if (pathname === "/api/list.php" || pathname === "/api/list.json") {
+      if (pathname === "/api/list.php" || pathname === "/content/list.json") {
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
         res.end(JSON.stringify(buildList()));
       } else if (pathname.startsWith("/content/")) {

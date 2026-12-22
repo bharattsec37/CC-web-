@@ -1,0 +1,3 @@
+# Vercel does not run PHP and treats a root api/ folder as Serverless Functions.
+# Ignore api/ on Vercel previews only (kept in Git and local builds for the college PHP server).
+api/

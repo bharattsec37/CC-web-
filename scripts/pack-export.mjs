@@ -1,7 +1,7 @@
 // pack-export.mjs - runs automatically right after `next build` (`out/` folder).
 // 1. Copies content/ -> out/content/ so every photo, PDF, CSV and JSON is served on static hosts (like Vercel) and ready in out/ for the college server.
-// 2. Copies api/list.php -> out/api/list.php for the college PHP server.
-// 3. Writes out/api/list.json (built by the exact same buildList() scanner) so hosts without PHP (like Vercel) still display the full site.
+// 2. Writes out/content/list.json (built by the exact same buildList() scanner) outside /api/ so hosts without PHP (like Vercel, which reserves /api/* for Serverless Functions) display the full site.
+// 3. Copies api/list.php -> out/api/list.php for the college PHP server (skipped on Vercel).
 
 import fs from "node:fs";
 import path from "node:path";
@@ -18,22 +18,22 @@ if (!fs.existsSync(OUT)) {
   process.exit(1);
 }
 
-// 1. Copy content/ into out/content/
+// 1. Copy content/ into out/content/ and write out/content/list.json static fallback
+const snapshot = buildList();
 const outContent = path.join(OUT, "content");
+fs.mkdirSync(outContent, { recursive: true });
 if (fs.existsSync(CONTENT_SRC)) {
   fs.cpSync(CONTENT_SRC, outContent, { recursive: true, force: true });
 }
+fs.writeFileSync(path.join(outContent, "list.json"), JSON.stringify(snapshot), "utf8");
 
-// 2. Copy api/list.php and write api/list.json into out/api/
-const outApi = path.join(OUT, "api");
-fs.mkdirSync(outApi, { recursive: true });
-if (fs.existsSync(API_PHP_SRC)) {
+// 2. Copy api/list.php into out/api/list.php for the college PHP server (skip on Vercel so /api/* is untouched)
+if (!process.env.VERCEL && fs.existsSync(API_PHP_SRC)) {
+  const outApi = path.join(OUT, "api");
+  fs.mkdirSync(outApi, { recursive: true });
   fs.copyFileSync(API_PHP_SRC, path.join(outApi, "list.php"));
 }
 
-const snapshot = buildList();
-fs.writeFileSync(path.join(outApi, "list.json"), JSON.stringify(snapshot), "utf8");
-
 console.log(
-  `[pack-export] Packed content/ + api/list.php + api/list.json (${snapshot.events.length} events, ${snapshot.highlights.length} highlights) into out/`
+  `[pack-export] Packed content/ + content/list.json${!process.env.VERCEL && fs.existsSync(API_PHP_SRC) ? " + api/list.php" : ""} (${snapshot.events.length} events, ${snapshot.highlights.length} highlights) into out/`
 );

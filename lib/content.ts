@@ -3,8 +3,8 @@
 
 import { useEffect, useState } from "react";
 
-// Same value as in next.config.ts (empty by default)
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+// Same value as in next.config.ts (empty by default, trailing slashes stripped)
+const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
 
 export type EventInfo = {
   name: string;
@@ -96,11 +96,12 @@ async function fetchContentJson(url: string): Promise<Partial<SiteContent>> {
 }
 
 // Fetch api/list.php first (college PHP server & local dev).
-// If the host does not run PHP (for example Vercel static preview), fall back to api/list.json.
+// If the host does not run PHP (for example Vercel static preview), fall back to content/list.json
+// (kept outside /api/ because Vercel reserves /api/* for Serverless Functions).
 export function loadContent(): Promise<SiteContent> {
   if (!pending) {
     pending = fetchContentJson(`${BASE_PATH}/api/list.php`)
-      .catch(() => fetchContentJson(`${BASE_PATH}/api/list.json`))
+      .catch(() => fetchContentJson(`${BASE_PATH}/content/list.json`))
       .then((data) => ({ ...EMPTY_CONTENT, ...data }))
       .catch(() => ({ ...EMPTY_CONTENT, warnings: ["Could not load api/list.php"] }));
   }
