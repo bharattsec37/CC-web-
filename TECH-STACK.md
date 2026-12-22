@@ -17,13 +17,14 @@ Keep `api/list.php` and `scripts/dev-list.mjs` in step.
 | `lib/content.ts` | Types, `loadContent()`, `useContent()`, `assetUrl()` |
 | `components/layout/Container.tsx` | Shared wrapper (max 1920px, padding 16/32/48px) |
 | `components/effects/AnimatedBackground.tsx` | Fixed background: particles + floating icons |
-| `components/home/TeamPhotoSection.tsx` | Team photo |
+| `components/home/TeamPhotoSection.tsx` | Full-width team photo hero; shows a single photo or 10s opacity cross-fade slideshow (with dots, touch swipe, tab-hide pause, and `prefers-reduced-motion` support) when `content/team-photo/` has 2+ images |
 | `components/home/HighlightsStrip.tsx` | Scrolling highlights strip |
 | `components/home/EventsSection.tsx` | Events grid grouped by June–May academic year, glass cards, PDF link |
 | `components/home/GlimpsesViewer.tsx` | Cascade photo carousel + full-screen lightbox (renders only current + 2 neighbours) |
 | `components/home/CommitteeSection.tsx` | Three committee groups (`faculty`, `te`, `se`) from CSV under a centred "Core Committee" heading |
 | `components/home/MemberCard.tsx` | Glass member card with round photo (`object-top`) and initials avatar fallback |
-| `components/home/CollegeDetails.tsx` | Bottom glass card with Contact, Cultural Committee email/Instagram, social links, and How to Reach Us map |
+| `components/home/CollegeDetails.tsx` | Bottom glass card with Contact, Cultural Committee email/Instagram, social links, How to Reach Us map, and bottom "Update guide" link to `/guide` |
+| `app/guide/page.tsx` | Plain, animation-free `/guide` page with the complete Media Cell update and deployment manual (kept in sync with `UPDATE-GUIDE.md`) |
 | `scripts/make-dummy-photos.mjs` | Generates 400×400 warm-gradient SVG placeholders for missing committee photos without overwriting existing photos |
 
 ## Photo sizes
@@ -34,4 +35,4 @@ Photos are served straight from `content/` with no server-side resizing:
 
 ## JSON answer of list.php
 
-`teamPhoto`, `highlights[]`, `events[]` (slug, info, cover, pdf, pdfName, photos[]), `committee` (`{ faculty: Member[], te: Member[], se: Member[] }` read from CSVs in `content/committee/`, each member with `name`, `role`, `department`, `group`, `photo`, `photoUrl`), `college`, `warnings[]`. Paths are relative to the site root, for example `content/team-photo/a.jpg`.
+`teamPhoto` (first image or `null`, kept for backward compatibility), `teamPhotos[]` (all images in `content/team-photo/` in natural filename order), `highlights[]`, `events[]` (slug, info, cover, pdf, pdfName, photos[]), `committee` (`{ faculty: Member[], te: Member[], se: Member[] }` read from CSVs in `content/committee/`, each member with `name`, `role`, `department`, `group`, `photo`, `photoUrl`), `college`, `warnings[]`. Paths are relative to the site root, for example `content/team-photo/a.jpg`.

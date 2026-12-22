@@ -61,6 +61,7 @@ export type College = {
 
 export type SiteContent = {
   teamPhoto: string | null;
+  teamPhotos: string[];
   highlights: string[];
   events: EventItem[];
   committee: CommitteeGroups;
@@ -71,6 +72,7 @@ export type SiteContent = {
 // What every section gets when the server cannot be reached.
 const EMPTY_CONTENT: SiteContent = {
   teamPhoto: null,
+  teamPhotos: [],
   highlights: [],
   events: [],
   committee: { faculty: [], te: [], se: [] },
@@ -104,7 +106,13 @@ export function loadContent(): Promise<SiteContent> {
   if (!pending) {
     pending = fetchContentJson(`${BASE_PATH}/api/list.php`)
       .catch(() => fetchContentJson(`${BASE_PATH}/content/list.json`))
-      .then((data) => ({ ...EMPTY_CONTENT, ...data }))
+      .then((data) => {
+        const merged: SiteContent = { ...EMPTY_CONTENT, ...data };
+        if ((!Array.isArray(data.teamPhotos) || data.teamPhotos.length === 0) && merged.teamPhoto) {
+          merged.teamPhotos = [merged.teamPhoto];
+        }
+        return merged;
+      })
       .catch(() => ({ ...EMPTY_CONTENT, warnings: ["Could not load api/list.php"] }));
   }
   return pending;

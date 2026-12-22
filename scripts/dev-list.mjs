@@ -254,6 +254,7 @@ function buildList() {
   warnings = [];
   const result = {
     teamPhoto: null,
+    teamPhotos: [],
     highlights: [],
     events: [],
     committee: { faculty: [], te: [], se: [] },
@@ -261,7 +262,9 @@ function buildList() {
     warnings: [],
   };
   try {
-    result.teamPhoto = listImages(["content", "team-photo"])[0] || null;
+    const team = listImages(["content", "team-photo"]);
+    result.teamPhotos = team;
+    result.teamPhoto = team[0] || null;
     if (!result.teamPhoto) warn("no team photo in content/team-photo");
     result.highlights = listImages(["content", "highlights"]);
     result.events = readEvents();

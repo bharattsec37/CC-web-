@@ -403,6 +403,7 @@ function read_college()
 // ---------- build the answer ----------
 $result = array(
     'teamPhoto' => null,
+    'teamPhotos' => array(),
     'highlights' => array(),
     'events' => array(),
     'committee' => array('faculty' => array(), 'te' => array(), 'se' => array()),
@@ -412,6 +413,7 @@ $result = array(
 
 try {
     $team = list_images(array('content', 'team-photo'));
+    $result['teamPhotos'] = $team;
     $result['teamPhoto'] = count($team) > 0 ? $team[0] : null;
     if ($result['teamPhoto'] === null) {
         warn('no team photo in content/team-photo');

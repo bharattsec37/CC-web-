@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ExternalLink, Mail, MapPin, Phone, Smartphone } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { useContent } from "@/lib/content";
@@ -72,7 +73,22 @@ export default function CollegeDetails() {
   }
 
   const college = content?.college;
-  if (!college) return null;
+  if (!college) {
+    return (
+      <footer aria-label="College details" className="w-full pb-6 lg:pb-8">
+        <Container>
+          <div className="glass-card rounded-2xl px-6 py-4 backdrop-blur-[12px] flex justify-end">
+            <Link
+              href="/guide"
+              className="text-xs text-[var(--text-muted)] underline-offset-4 transition hover:text-[#fcd34d] hover:underline"
+            >
+              Update guide
+            </Link>
+          </div>
+        </Container>
+      </footer>
+    );
+  }
 
   const socials = [
     { key: "facebook", url: college.facebook, label: "TSEC Facebook", Icon: FacebookIcon },
@@ -297,6 +313,15 @@ export default function CollegeDetails() {
                 )}
               </div>
             )}
+          </div>
+
+          <div className="mt-6 border-t border-white/10 pt-3 flex justify-end">
+            <Link
+              href="/guide"
+              className="text-xs text-[var(--text-muted)] underline-offset-4 transition hover:text-[#fcd34d] hover:underline"
+            >
+              Update guide
+            </Link>
           </div>
         </div>
       </Container>
