@@ -53,7 +53,6 @@ export default function MemberCard({ member }: { member: Member }) {
             width={pxDim}
             height={pxDim}
             loading="lazy"
-            fetchPriority="low"
             decoding="async"
             onError={() => setFailedSrc(currentUrl)}
             className="h-full w-full object-cover object-top"

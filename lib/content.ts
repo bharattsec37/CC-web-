@@ -5,8 +5,6 @@ import { useEffect, useState } from "react";
 
 // Same value as in next.config.ts (empty by default, trailing slashes stripped)
 const BASE_PATH = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
-// Set automatically during Vercel builds so static previews skip the 404 /api/list.php round-trip
-const IS_VERCEL_STATIC = process.env.NEXT_PUBLIC_VERCEL_STATIC === "1";
 
 export type EventInfo = {
   name: string;
@@ -87,11 +85,8 @@ export function assetUrl(path: string): string {
 let pending: Promise<SiteContent> | null = null;
 
 // Fetch JSON helper that checks Content-Type so raw unexecuted PHP text is rejected cleanly.
-async function fetchContentJson(
-  url: string,
-  cacheMode: RequestCache = "no-store"
-): Promise<Partial<SiteContent>> {
-  const res = await fetch(url, { cache: cacheMode });
+async function fetchContentJson(url: string): Promise<Partial<SiteContent>> {
+  const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   const text = await res.text();
   if (text.trimStart().startsWith("<?php")) {
@@ -100,17 +95,13 @@ async function fetchContentJson(
   return JSON.parse(text) as Partial<SiteContent>;
 }
 
-// Fetch api/list.php first on the college PHP server & local dev.
-// On Vercel static previews (or if the host does not run PHP), load content/list.json directly.
+// Fetch api/list.php first (college PHP server & local dev).
+// If the host does not run PHP (for example Vercel static preview), fall back to content/list.json
+// (kept outside /api/ because Vercel reserves /api/* for Serverless Functions).
 export function loadContent(): Promise<SiteContent> {
   if (!pending) {
-    const request = IS_VERCEL_STATIC
-      ? fetchContentJson(`${BASE_PATH}/content/list.json`, "default")
-      : fetchContentJson(`${BASE_PATH}/api/list.php`, "no-store").catch(() =>
-          fetchContentJson(`${BASE_PATH}/content/list.json`, "default")
-        );
-
-    pending = request
+    pending = fetchContentJson(`${BASE_PATH}/api/list.php`)
+      .catch(() => fetchContentJson(`${BASE_PATH}/content/list.json`))
       .then((data) => ({ ...EMPTY_CONTENT, ...data }))
       .catch(() => ({ ...EMPTY_CONTENT, warnings: ["Could not load api/list.php"] }));
   }

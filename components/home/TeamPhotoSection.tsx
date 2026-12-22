@@ -27,7 +27,6 @@ export default function TeamPhotoSection() {
             width={1600}
             height={1000}
             loading="eager"
-            decoding="async"
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover object-top"
           />

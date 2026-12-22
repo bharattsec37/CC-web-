@@ -85,8 +85,7 @@ export default function HighlightsStrip() {
                 alt={item.isCopy ? "" : altFromPath(item.src, i)}
                 width={480}
                 height={360}
-                loading={i < 4 ? "eager" : "lazy"}
-                fetchPriority={i < 4 ? "auto" : "low"}
+                loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover"
               />
@@ -107,7 +106,6 @@ export default function HighlightsStrip() {
                 width={480}
                 height={360}
                 loading="lazy"
-                fetchPriority="low"
                 decoding="async"
                 className="h-full w-full object-cover"
               />
