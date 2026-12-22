@@ -1,7 +1,7 @@
-// pack-export.mjs - runs automatically right after `next build` (`out/` folder).
-// 1. Copies content/ -> out/content/ so every photo, PDF, CSV and JSON is served on static hosts (like Vercel) and ready in out/ for the college server.
-// 2. Writes out/content/list.json (built by the exact same buildList() scanner) outside /api/ so hosts without PHP (like Vercel, which reserves /api/* for Serverless Functions) display the full site.
-// 3. Copies api/list.php -> out/api/list.php for the college PHP server (skipped on Vercel).
+// pack-export.mjs
+// - With `--vercel-prebuild` (on Vercel only, before `next build`): stages content/ + content/list.json into
+//   public/content/ inside Vercel's ephemeral build container so @vercel/next serves /content/* on Vercel's CDN.
+// - Default (right after `next build`): packs content/ + content/list.json (+ api/list.php locally) into out/.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -10,8 +10,26 @@ import { buildList } from "./dev-list.mjs";
 
 const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(PROJECT, "out");
+const PUBLIC_CONTENT = path.join(PROJECT, "public", "content");
 const CONTENT_SRC = path.join(PROJECT, "content");
 const API_PHP_SRC = path.join(PROJECT, "api", "list.php");
+
+if (process.argv.includes("--vercel-prebuild")) {
+  if (!process.env.VERCEL) {
+    console.error("[pack-export] --vercel-prebuild is only intended for Vercel ephemeral build containers (VERCEL=1).");
+    process.exit(1);
+  }
+  const snapshot = buildList();
+  fs.mkdirSync(PUBLIC_CONTENT, { recursive: true });
+  if (fs.existsSync(CONTENT_SRC)) {
+    fs.cpSync(CONTENT_SRC, PUBLIC_CONTENT, { recursive: true, force: true });
+  }
+  fs.writeFileSync(path.join(PUBLIC_CONTENT, "list.json"), JSON.stringify(snapshot), "utf8");
+  console.log(
+    `[pack-export] Staged content/ + content/list.json (${snapshot.events.length} events, ${snapshot.highlights.length} highlights) into public/content/ for Vercel`
+  );
+  process.exit(0);
+}
 
 if (!fs.existsSync(OUT)) {
   console.error("[pack-export] out/ folder not found. Run `next build` first.");

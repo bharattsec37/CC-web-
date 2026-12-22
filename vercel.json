@@ -1,4 +1,4 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npm run build"
+  "buildCommand": "node scripts/pack-export.mjs --vercel-prebuild && npm run build"
 }
